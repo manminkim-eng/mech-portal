@@ -19,7 +19,7 @@ const SHOTS=[
  {id:'s05_air',clip:'#g-air',m:[['card:냉온수','22 냉온수 배관'],['card:덕트','23 공조 덕트'],['card:환기','26 기계환기설비']]},
  {id:'s06_heat',clip:'#g-heat',m:[['card:펌프','24 설비 펌프'],['card:부하계산','27 냉난방 부하계산']]},
  {id:'s07_card',clip:'nth:.tcard|0',m:[['nth:.tc-no|0','공종 번호(M · 폴더 번호)'],['nth:.tc-ver|0','계산서 현재 버전'],['nth:.tc-name|0','계산서 이름'],['nth:.tc-desc|0','계산 내용'],['nth:.tc-chips|0','근거 기준 칩'],['nth:.tc-man|0','사용자 매뉴얼(새 창)'],['nth:.tc-go|0','계산서 열기']]},
- {id:'s08_law',clip:'#law',m:[['row:설비기준','설비규칙 — 2026-08-24 시행'],['row:기계설비 기술기준','기계설비 기술기준 — 제2026-360호'],['row:에너지절약','에너지절약설계기준 — 제2026-360호'],['row:KDS 31','KDS 31 설비 설계기준'],['row:참고 기준','참고 기준'],['.note','안내 — 수치 기준은 계산서']]},
+ {id:'s08_law',clip:'#law',m:[['row:설비기준','설비규칙 — 2026-08-24 시행'],['row:기계설비 기술기준','기계설비 기술기준 — 제2026-360호'],['row:에너지절약','에너지절약설계기준 — 제2026-360호'],['row:하수도법','하수도법 — 2025-10-01 시행(법률)'],['row:오수발생량','오수발생량 고시 — 2025-10-01 시행'],['row:KDS 31','KDS 31 설비 설계기준'],['row:참고 기준','참고 기준'],['.note','안내 — 수치 기준은 계산서']]},
  {id:'s13_install_bar',pre:"document.getElementById('mm-hidebar').disabled=true;window.scrollTo(0,0)",wait:500,clip:'#pwa-bar',post:"document.getElementById('mm-hidebar').disabled=false",m:[['.pwa-bar-t','설치 안내'],['#pwa-no','닫기 — 이 세션 동안 다시 띄우지 않음'],['#pwa-yes','설치 — 브라우저 설치 창']]},
  {id:'s09_air_tab',pre:"__tab('air');window.scrollTo(0,0)",wait:600,clip:'viewport',post:"__tab('all')",m:[['nth:.tab|2','공조·환기만 보기'],['#g-air','공조·환기 카드 3장']]},
 ];
@@ -28,6 +28,8 @@ const SHOTS=[
  const ctx=await b.newContext({viewport:{width:VW,height:VH},deviceScaleFactor:DSF,serviceWorkers:'block',locale:'ko-KR'});await setup(ctx);
  const pg=await ctx.newPage();await pg.addInitScript(FAKE);const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.goto(`http://127.0.0.1:${PORT}/index.html`);await pg.addStyleTag({content:HIDEBAR}).then(h=>h.evaluate(e=>e.id='mm-hidebar'));await pg.evaluate(()=>document.fonts.ready);await pg.evaluate(()=>__fire());await pg.waitForTimeout(2400);await pg.evaluate(HELP);
+ // 2026-12-16 — 머리 고정(MM-HEADER)이 구역 캡처 위를 덮지 않게 고정만 해제
+ await pg.evaluate(()=>document.querySelectorAll('*').forEach(e=>{if(getComputedStyle(e).position==='sticky')e.style.setProperty('position','static','important');}));
  const meta={};
  for(const S of SHOTS){
   if(S.pre){try{await pg.evaluate(S.pre);}catch(e){errs.push(S.id+' pre '+e.message);}}

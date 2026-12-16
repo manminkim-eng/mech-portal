@@ -4,7 +4,8 @@
    도구·근거 데이터는 ../../_tools/build_portal.py 의 TOOLS · GROUPS · LAWS 를 그대로 읽는다(단일 원천).
    근거(LawMCP 대조 2026-10-29): 건축물의 설비기준 등에 관한 규칙(2026-08-24 시행) · 기계설비 기술기준 국토교통부고시 제2026-360호
    (2026-07-08 시행, 타법개정 · 원 고시 제2021-851호) · 건축물의 에너지절약설계기준 제2026-360호(2026-07-08 시행)
-   2026-11-24 재대조(LawMCP) — 조문 · 번호 · 시행일 변동 없음. 매뉴얼 Ver-1.2 = 포털 v1.0.23 대응"""
+   2026-11-24 재대조(LawMCP) — 조문 · 번호 · 시행일 변동 없음. 매뉴얼 Ver-1.2 = 포털 v1.0.23 대응
+   2026-12-16(LawMCP) — 기존 3건 시행본 변동 없음 · 하수도법 · 오수발생량 고시 추가(포털 v1.0.27 · 21 위생배관 v6.1.15)"""
 import os, sys, io, runpy, contextlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -14,7 +15,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     D = runpy.run_path(os.path.join(HERE, '..', '..', '_tools', 'build_portal.py'))
 TOOLS, GROUPS, LAWS, APPVER, CHECKED = D['TOOLS'], D['GROUPS'], D['LAWS'], D['VER'], D['CHECKED']
 
-VER, DATE = 'Ver-1.2', '2026-11-27'   # 2026-11-27 보완(포털 v1.0.25 휴대전화 근거표 카드형 · 3-8 · s12 재촬영) — 판 번호 그대로
+VER, DATE = 'Ver-1.2', '2026-12-16'   # 2026-12-16 보완(포털 v1.0.27 · 21 오수량 · 정화조 · 근거표 7행 — 1-1 · 3-4 · FAQ · 그림) / 2026-11-27 보완(포털 v1.0.25 휴대전화 근거표 카드형 · 3-8 · s12 재촬영) — 판 번호 그대로
 DATE0 = '2026-10-30'   # 매뉴얼 초판 · 종전 개정일
 DATE1 = '2026-10-31'   # 매뉴얼 Ver-1.1 개정일
 PDF = '기계설비통합포털_사용자매뉴얼_Ver-1.2.pdf'
@@ -26,11 +27,14 @@ def F(sid, cap, legend=None, **kw):
         legend = [k['label'] for k in MARKS.get(sid, {}).get('marks', [])] or None
     return fig(sid, cap, legend, **kw)
 K = lambda t: '<div class="k1">' + t + '</div>'
+KL = lambda t: '<div class="k1 lawt">' + t + '</div>'   # 긴 법령명은 줄바꿈 허용(첫 칸 한 줄 고정이면 나머지 칸이 눌림)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 EXTRA_CSS = """<style>
 #fig-s07_card{max-width:420px}
 #fig-s13_install_bar{max-width:640px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media (min-width:761px),print{.lawt td:first-child,.lawt th:first-child{white-space:normal;width:25%}
+ .lawt td:nth-child(2){width:14%}.lawt td:nth-child(3){width:19%}.lawt td:nth-child(5){width:13%}}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 @media (max-width:760px){.tri{grid-template-columns:1fr}}
 @media print{
@@ -40,6 +44,7 @@ EXTRA_CSS = """<style>
   figure.narrow img{max-height:105mm}
   #fig-s13_install_bar .frame{width:120mm!important}#fig-s13_install_bar img{width:120mm!important;max-height:none}
   .tri{grid-template-columns:repeat(3,1fr)}
+  #ch6 td,#ch6 th{padding-top:3px;padding-bottom:3px}#ch6{margin-bottom:0!important;padding-bottom:0!important}footer.foot{padding:4px 0 0!important;margin:0!important}
   .brk .tbl{break-inside:auto}.brk tr{break-inside:avoid}.brk thead{display:table-header-group}
 }
 </style>"""
@@ -64,7 +69,7 @@ S_.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</sp
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/mech-portal</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> · {DATE} · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">포털 열기</a>'],
- ['근거 대조', f'국가법령정보(LawMCP) {CHECKED}(최초 2026-10-29 · 조문 · 번호 · 시행일 변동 없음) — 건축물의 설비기준 등에 관한 규칙 · 기계설비 기술기준 · 건축물의 에너지절약설계기준'],
+ ['근거 대조', f'국가법령정보(LawMCP) {CHECKED}(최초 2026-10-29) — 건축물의 설비기준 등에 관한 규칙 · 기계설비 기술기준 · 건축물의 에너지절약설계기준은 시행본 변동 없음, 하수도법 · 오수발생량 고시 추가'],
  ['범위', '안내 · 연결 도구 — 수치 기준과 계산은 각 계산서에서 합니다'],
 ], ['항목', '내용']))}
 <div class="note"><b>표기</b>그림 위 주황색 번호(①②…)는 그림 아래 범례 번호와 같습니다. 그림을 누르면 크게 볼 수 있습니다.</div>
@@ -79,7 +84,7 @@ S_.append(f"""<section class="ch" id="ch1"><h2><span class="n">01</span>한눈�
  ['요약 5칸', f'계산서 {len(TOOLS)}종(위생 3 · 공조 3 · 열원 2) · KDS 31 · 고시 · PWA · A4'],
  ['탭 막대', '분류 필터 단추(전체 · 위생·배수 · 공조·환기 · 열원·반송) / 근거 법령·기준 / 사용자 매뉴얼 / 앱 설치(설치할 수 있는 브라우저에서만)'],
  ['계산서 카드', '카드(또는 오른쪽 아래 화살표)를 누르면 계산서, 카드 왼쪽 아래 「사용자 매뉴얼」 단추를 누르면 그 계산서의 매뉴얼(새 창) — 두 링크는 서로 분리돼 있습니다'],
- ['근거 법령 · 설계기준', '법령 · 고시 · KDS · 참고 기준 5행 — 현행 번호 · 시행일 · 관련 조문 · 적용 도구'],
+ ['근거 법령 · 설계기준', f'법령 · 고시 · KDS · 참고 기준 {len(LAWS)}행 — 현행 번호 · 시행일 · 관련 조문 · 적용 도구'],
 ], ['영역', '내용']))}
 <h3 id="s1-2">1-2. 연결 계산서 8종</h3>
 <p>배포 판 칸은 {DATE} 현재 각 계산서의 판입니다. 카드에는 앞 두 자리만 「Ver 6.1」로 보입니다(<a href="#s3-3">3-3</a>).</p>
@@ -114,6 +119,12 @@ S_.append(f"""<section class="ch" id="ch3"><h2><span class="n">03</span>화면�
 ], ['누르는 곳', '동작']))}
 <h3 id="s3-4">3-4. 위생·배수</h3>
 {F('s04_plumb', '위생·배수 카드 3장')}
+<p><b>21 위생배관은 두 가지 계산서를 냅니다</b>(v6.1.15부터). 카드는 하나이고, 열린 도구 안에서 탭으로 나뉩니다.</p>
+{K(T([
+ ['위생배관 관경', '「관경 산정」 탭 — 급수 · 급탕 · 배수 · 통기 관경(KDS 31 30 15 · 31 30 25 · 기계설비 기술기준)'],
+ ['오수량 · 정화조', '「오수량 · 정화조」 탭 — 용도별 1일 오수발생량 · BOD 농도 · 정화조 처리대상인원 · 총유효용량, 증축 · 용도변경 전후 비교(하수도법 · 오수발생량 고시)'],
+], ['계산서', '여는 곳 · 계산 내용']))}
+<p>입력 방법은 <a href="{G}Sanitary-Piping-System/manual/#s3-15" target="_blank" rel="noopener">21 매뉴얼 3-15</a>를 보십시오.</p>
 <h3 id="s3-5">3-5. 공조·환기</h3>
 {F('s05_air', '공조·환기 카드 3장')}
 <h3 id="s3-6">3-6. 열원·반송</h3>
@@ -137,7 +148,7 @@ S_.append(f"""<section class="ch" id="ch3"><h2><span class="n">03</span>화면�
 </section>""")
 S_.append(f"""<section class="ch" id="ch4"><h2><span class="n">04</span>근거 해설</h2>
 <h3 id="s4-1">4-1. 근거 체계</h3>
-{BR(K(T(law_rows, ['법령 · 기준', '구분', '현행', '관련 조문 · 코드', '적용 도구'])))}
+{BR(KL(T(law_rows, ['법령 · 기준', '구분', '현행', '관련 조문 · 코드', '적용 도구'])))}
 <h3 id="s4-2">4-2. 고시 번호 읽는 법</h3>
 <p>기계설비 기술기준과 건축물의 에너지절약설계기준의 현행 번호 <b>국토교통부고시 제2026-360호(2026-07-08 시행)</b>는 정부조직 개편 사항을 반영한 57개 고시 일괄 개정(타법개정)입니다. 기계설비 기술기준의 원 고시는 제2021-851호(2021-06-07 발령)이며, 계산서에 이 번호로 적힌 근거는 같은 고시를 가리킵니다.</p>
 <h3 id="s4-3">4-3. 포털과 계산서의 역할</h3>
@@ -152,6 +163,7 @@ S_.append(f"""<section class="ch" id="ch5"><h2><span class="n">05</span>문제 �
  ['포털에서 계산이 되나요', '아닙니다 — 카드를 눌러 각 계산서에서 계산합니다'],
  ['「사용자 매뉴얼」이 안 열려요', '매뉴얼은 온라인 전용입니다(오프라인 캐시에서 제외)'],
  ['카드의 「사용자 매뉴얼」을 눌렀더니 계산서도 열려요', 'Ver 1.0.23부터 매뉴얼 단추와 카드 링크를 분리했습니다 — 매뉴얼만 새 창으로 열립니다. 그래도 계산서가 열리면 예전 판 캐시이니 새로 고침(Ctrl+F5) 하십시오'],
+ ['오수량 · 정화조 계산은 어디 있나요', '21 위생배관 카드로 들어가 「오수량 · 정화조」 탭에서 계산합니다(<a href="#s3-4">3-4</a>)'],
  ['수치 기준은 어디 있나요', '각 계산서의 산출근거표와 A4 계산서에 있습니다'],
  ['「앱 설치」 단추가 안 보여요', '이미 설치했거나, 설치를 지원하지 않는 브라우저입니다 — 크롬 · 엣지에서 열어 보십시오(<a href="#s3-9">3-9</a>)'],
  ['설치한 앱에서 계산서가 브라우저 창으로 열려요', '정상입니다 — 설치 범위가 포털뿐이라서입니다. 계산서도 각자 설치할 수 있습니다'],
@@ -162,7 +174,8 @@ S_.append(f"""<section class="ch" id="ch5"><h2><span class="n">05</span>문제 �
 S_.append(f"""<section class="ch" id="ch6"><h2><span class="n">부록</span></h2>
 <h3 id="a1">A1. 버전 변경 내역</h3>
 {K(T([
- [f'Ver 1.0.25 · 매뉴얼 {VER} 보완 ({DATE})', '휴대전화 화면(폭 640px 이하)에서 근거표를 법령별 카드로 — 구분 · 시행일 한 줄, 조문 칩, 적용 도구 번호 단추(누르면 그 계산서) · 3-8 설명 · 휴대전화 근거표 화면 재촬영 · 표 글자 · 법령 데이터 변경 없음'],
+ [f'Ver 1.0.27 · 매뉴얼 {VER} 보완 ({DATE})', '21 위생배관 오수량 · 정화조(도구 v6.1.15) 반영 — 카드 · 근거표 2행(하수도법 · 오수발생량 고시) · <a href="#s3-4">3-4</a> · FAQ · 1-2 배포 판 · 그림 8장'],
+ [f'Ver 1.0.25 · 매뉴얼 {VER} 보완 (2026-11-27)', '휴대전화 화면(폭 640px 이하)에서 근거표를 법령별 카드로 — 구분 · 시행일 한 줄, 조문 칩, 적용 도구 번호 단추(누르면 그 계산서) · 3-8 설명 · 휴대전화 근거표 화면 재촬영 · 표 글자 · 법령 데이터 변경 없음'],
  ['Ver 1.0.23 · 매뉴얼 Ver-1.2 (2026-11-24)', '카드 판 2026-11-24 배포 판(화면 Ver 6.1, 1-2 표) · 「사용자 매뉴얼」 단추를 카드 링크와 분리 · 분류 필터 단추(aria-pressed) · 근거 대조일 2026-11-24(변동 없음) — 그림 전부 재촬영 · 3-2 · 3-3 · FAQ / 1.0.13~1.0.22(11-11~12): 카드 판 Ver 5.x → 6.1 · 26 카드 칩 · 근거표 KDS 31 25 20 환기설비'],
  [f'Ver 1.0.10 · 매뉴얼 Ver-1.1 ({DATE1})', '화면 캡처 전면 재촬영 — 포털 앱 아이콘(어두운 바탕 · 공종색 선) · 4개 포털 통일 머리 · 탭 단추 · 글자 크기 · 공종색 카드 · 카드 판 두 자리(Ver 5.x) · 바탕화면 이름 「MANMIN …」 · 매뉴얼 서체 Pretendard(포털 본문과 같은 서체)'],
  [f'Ver 1.0.2 · 매뉴얼 Ver-1.1 ({DATE0})', '탭 막대 「앱 설치」 · 아이폰 · 아이패드 설치 안내 · 첫 방문 안내 띠 · sw v1.0.2 — 매뉴얼 3-9 · FAQ 추가'],
