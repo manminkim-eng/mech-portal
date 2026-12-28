@@ -8,7 +8,7 @@ MANMIN 기계설비 계산서 통합 포털 — index.html 생성기
 """
 import html, os, datetime
 
-VER = "1.0.27"   # 1.0.27 (2026-12-16) 21 위생배관 카드에 오수량 · 정화조(6.1.15) · 근거 표에 하수도법 · 오수발생량 고시 2행 · 대조일 2026-12-16 · 하단 문구를 배포본과 맞춤 / 1.0.26 은 빌드 배포(화면 데이터 불변) / 1.0.25 (2026-11-27) 휴대폰(640px 이하) 근거 표 카드형 — 법령별 카드 · 조문 칩 · 적용 도구 번호 링크 배지(44px), 641px 이상 표 그대로 · 글자 불변 · MIN 「F1~F3 모두 승인」 / 1.0.24 (2026-11-25) 헤더 고정 — 분류 탭 줄 sticky(태블릿 · 데스크톱만, 휴대폰 고정 없음 · 공통 원본 MM-HEADER v1.0 · 67.개발자료[헤더고정]) · 생성 때 MM-HEADER 구간 보존 / 1.0.23 (2026-11-24) 카드 판 8종 오늘 배포 판 · 매뉴얼 단추를 카드 링크와 형제로 분리 · 분류 단추 aria-pressed · aria-controls · 근거 대조일 2026-11-24(기계 3차 교차검증 P2 · P3 · P4 · P6) / 1.0.22 (2026-11-12) 카드 판 8종 한 단계씩(html2canvas SRI, 정밀검토 B8 · §25-6-87) / 1.0.21 (2026-11-12) 카드 판 26 환기 6.1.7(KDS 4.4(3) 다중 구역, 정밀검토 KDS 4.4(3) 다중 구역 · §25-6-84) / 1.0.20 (2026-11-12) 카드 판 26 환기 6.1.6(KDS 4.4(3), 정밀검토 KDS 남은 2건 · §25-6-83) / 1.0.19 (2026-11-12) 카드 판 8종 한 단계씩 · 포털 자체 Pretendard SRI(CDN 판 통일 · SRI, 정밀검토 C2 · §25-6-82) / 1.0.18 (2026-11-12) 카드 판 20 · 26 · 21 · 24 한 단계씩(KDS 원문 대조, 정밀검토 B12 · §25-6-81) / 1.0.17 (2026-11-12) 카드 판 20 · 21 · 25 · 22 · 23 · 26 · 24 · 27 한 단계씩(건물개요 원본 v1.3, 정밀검토 C10 · C4 · §25-6-80) / 1.0.16 (2026-11-12) 카드 판 20 · 21 6.1.1 · 22 · 26 6.1.2(입력값 경고 표시, 정밀검토 B10 · §25-6-79) / 1.0.15 (2026-11-12) 카드 판 20 · 21 · 25 · 24 → 6.1 · 22 · 27 · 23 · 26 6.1.1(건물개요 공통 원본, 정밀검토 B5 · B6 · §25-6-76 · 77) / 1.0.14 (2026-11-12) 카드 판 22 냉온수 · 23 공조덕트 · 27 부하계산 → 6.1(기준 표기 정리, 정밀검토 B13 · §25-6-74) / 1.0.13 (2026-11-11) 카드 판 26 환기설비 → 6.1(KDS 31 25 20 정정 · 근거 메모, §25-6-70) · 카드 근거 칩 · KDS 행에 31 25 20 환기설비 / 1.0.12 (2026-11-08) 매뉴얼 이미지 / 1.0.11 (2026-10-31) 생성기 동기화 — 24장 · 25-6 수정을 템플릿에 반영(출력 = 배포 index.html) / 종전 1.0.2 (2026-10-30) 앱 설치 단추 · 아이폰 안내 · 하단 안내 띠 / 1.0.1 사용자 매뉴얼 Ver-1.0 연결
+VER = "1.0.31"   # 1.0.31 실제 배포 판에 맞춤(2026-12-29 §25-6-265, 1.0.28~31은 공통 구간 주입 회차) · 1.0.27 (2026-12-16) 21 위생배관 카드에 오수량 · 정화조(6.1.15) · 근거 표에 하수도법 · 오수발생량 고시 2행 · 대조일 2026-12-16 · 하단 문구를 배포본과 맞춤 / 1.0.26 은 빌드 배포(화면 데이터 불변) / 1.0.25 (2026-11-27) 휴대폰(640px 이하) 근거 표 카드형 — 법령별 카드 · 조문 칩 · 적용 도구 번호 링크 배지(44px), 641px 이상 표 그대로 · 글자 불변 · MIN 「F1~F3 모두 승인」 / 1.0.24 (2026-11-25) 헤더 고정 — 분류 탭 줄 sticky(태블릿 · 데스크톱만, 휴대폰 고정 없음 · 공통 원본 MM-HEADER v1.0 · 67.개발자료[헤더고정]) · 생성 때 MM-HEADER 구간 보존 / 1.0.23 (2026-11-24) 카드 판 8종 오늘 배포 판 · 매뉴얼 단추를 카드 링크와 형제로 분리 · 분류 단추 aria-pressed · aria-controls · 근거 대조일 2026-11-24(기계 3차 교차검증 P2 · P3 · P4 · P6) / 1.0.22 (2026-11-12) 카드 판 8종 한 단계씩(html2canvas SRI, 정밀검토 B8 · §25-6-87) / 1.0.21 (2026-11-12) 카드 판 26 환기 6.1.7(KDS 4.4(3) 다중 구역, 정밀검토 KDS 4.4(3) 다중 구역 · §25-6-84) / 1.0.20 (2026-11-12) 카드 판 26 환기 6.1.6(KDS 4.4(3), 정밀검토 KDS 남은 2건 · §25-6-83) / 1.0.19 (2026-11-12) 카드 판 8종 한 단계씩 · 포털 자체 Pretendard SRI(CDN 판 통일 · SRI, 정밀검토 C2 · §25-6-82) / 1.0.18 (2026-11-12) 카드 판 20 · 26 · 21 · 24 한 단계씩(KDS 원문 대조, 정밀검토 B12 · §25-6-81) / 1.0.17 (2026-11-12) 카드 판 20 · 21 · 25 · 22 · 23 · 26 · 24 · 27 한 단계씩(건물개요 원본 v1.3, 정밀검토 C10 · C4 · §25-6-80) / 1.0.16 (2026-11-12) 카드 판 20 · 21 6.1.1 · 22 · 26 6.1.2(입력값 경고 표시, 정밀검토 B10 · §25-6-79) / 1.0.15 (2026-11-12) 카드 판 20 · 21 · 25 · 24 → 6.1 · 22 · 27 · 23 · 26 6.1.1(건물개요 공통 원본, 정밀검토 B5 · B6 · §25-6-76 · 77) / 1.0.14 (2026-11-12) 카드 판 22 냉온수 · 23 공조덕트 · 27 부하계산 → 6.1(기준 표기 정리, 정밀검토 B13 · §25-6-74) / 1.0.13 (2026-11-11) 카드 판 26 환기설비 → 6.1(KDS 31 25 20 정정 · 근거 메모, §25-6-70) · 카드 근거 칩 · KDS 행에 31 25 20 환기설비 / 1.0.12 (2026-11-08) 매뉴얼 이미지 / 1.0.11 (2026-10-31) 생성기 동기화 — 24장 · 25-6 수정을 템플릿에 반영(출력 = 배포 index.html) / 종전 1.0.2 (2026-10-30) 앱 설치 단추 · 아이폰 안내 · 하단 안내 띠 / 1.0.1 사용자 매뉴얼 Ver-1.0 연결
 CHECKED = "2026-12-16"          # 2026-12-16 lawmcp 재조회 — 기존 3건 시행본 변동 없음 · 하수도법 · 오수발생량 고시 추가 / 근거 조문 대조일 (최초 2026-10-29 · 2026-11-24 lawmcp 재대조, 조문 · 번호 · 시행일 변동 없음)
 BASE = "https://manminkim-eng.github.io"
 
@@ -20,28 +20,28 @@ GROUPS = [
 
 # no, group, name, en, repo, ver, accent, desc(정성 서술 — 수치 기재 금지), basis(근거 칩)
 TOOLS = [
-    ("20", "plumb", "건물 우수관경", "Roof Drain", "Roof-Drain", "6.1.14", "#fbbf24",
+    ("20", "plumb", "건물 우수관경", "Roof Drain", "Roof-Drain", "6.1.21", "#fbbf24",
      "건축물 옥상 배수의 우수 수직관·수평관 관경을 지역 강우 자료로 산정합니다.",
      ["KDS 31 30 35", "기상청 1시간 최다강수량"]),
-    ("21", "plumb", "위생배관 관경", "Sanitary Piping", "Sanitary-Piping-System", "6.1.15", "#38bdf8",
+    ("21", "plumb", "위생배관 관경", "Sanitary Piping", "Sanitary-Piping-System", "6.1.21", "#38bdf8",
      "헌터 곡선과 하젠-윌리엄스 공식으로 급수·배수 관경을 산정하고, 오수발생량과 정화조 용량을 계산합니다.",
      ["KDS 31 30 15", "KDS 31 30 25", "기술기준 별표 5 · 6 · 8", "IPC 2021 부록 E", "하수도법 · 오수발생량 고시"]),
-    ("25", "plumb", "급탕량 · 보일러", "Hot Water Supply", "Hot-Water-Supply-System", "6.1.12", "#fb923c",
+    ("25", "plumb", "급탕량 · 보일러", "Hot Water Supply", "Hot-Water-Supply-System", "6.1.19", "#fb923c",
      "건물 용도별 급탕량과 급탕 보일러 출력을 산정합니다.",
      ["KDS 31 30 20", "기술기준 별표 5"]),
-    ("22", "air", "냉온수 배관", "Chilled · Hot Water Piping", "CHWS-STSTEM", "6.1.15", "#22d3ee",
+    ("22", "air", "냉온수 배관", "Chilled · Hot Water Piping", "CHWS-STSTEM", "6.1.22", "#22d3ee",
      "냉·온수 순환배관의 관경과 유속·마찰손실을 산정합니다.",
      ["KDS 31 25 25", "기술기준 별표 8"]),
-    ("23", "air", "공조 덕트", "Air Duct", "Air-Conditioning-Duct", "6.1.15", "#5a9ae8",
+    ("23", "air", "공조 덕트", "Air Duct", "Air-Conditioning-Duct", "6.1.21", "#5a9ae8",
      "공조·환기 덕트의 풍량별 규격을 산정합니다.",
      ["KDS 31 25 30", "기술기준 별표 9"]),
-    ("26", "air", "기계환기설비", "Mechanical Ventilation", "ventilation-equipment", "6.1.19", "#a78bfa",
+    ("26", "air", "기계환기설비", "Mechanical Ventilation", "ventilation-equipment", "6.1.26", "#a78bfa",
      "용도·면적·재실 인원으로 필요 환기량을 산정합니다.",
      ["설비규칙 제11조 · 별표 1의6", "기술기준 별표 3", "KDS 31 25 20"]),
-    ("24", "heat", "설비 펌프", "Booster Pump", "Booster-Pump", "6.1.14", "#60a5fa",
+    ("24", "heat", "설비 펌프", "Booster Pump", "Booster-Pump", "6.1.21", "#60a5fa",
      "전양정과 축동력을 계산해 펌프 용량을 선정합니다.",
      ["기술기준 별표 1 · 5 · 6", "에너지절약설계기준 제8조", "KS B 6318"]),
-    ("27", "heat", "냉난방 부하계산", "RTS Load Calculation", "Radiant-Time-Series-Method", "6.1.13", "#2dd4bf",
+    ("27", "heat", "냉난방 부하계산", "RTS Load Calculation", "Radiant-Time-Series-Method", "6.1.20", "#2dd4bf",
      "RTS(복사시계열)법으로 냉방 피크 부하와 난방 부하를 계산합니다.",
      ["ASHRAE RTS법", "에너지절약설계기준 별표 1 · 7"]),
 ]
@@ -174,7 +174,7 @@ page = f'''<!DOCTYPE html>
   --t-high:#f2f5ff;--t-body:#c2d0ec;--t-sub:#8aa2c8;
   --mech:#5a9ae8;--mech-lt:#9cc3f5;--gold:#d8ac50;--gold-lt:#f1cd7c;
   --f-kr:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR','Noto Sans KR Local',sans-serif;
-  --f-mono:'JetBrains Mono','Noto Sans KR','Noto Sans KR Local',Consolas,monospace;
+  --f-mono:'JetBrains Mono','Pretendard Variable',Pretendard,'Noto Sans KR','Noto Sans KR Local',Consolas,monospace;
   --radius:12px;--shadow:0 4px 20px rgba(0,0,0,.35);
 }}
 html{{scroll-behavior:smooth;-webkit-text-size-adjust:100%}}
@@ -500,5 +500,17 @@ if __name__ == "__main__":   # 2026-10-31 — runpy.run_path(매뉴얼 생성기
         _i = page.rfind("</body>")
         if _i < 0: raise SystemExit("MM-HEADER 보존: 생성 결과에 </body> 없음 — 중단(헤더 고정 구간을 넣을 자리 없음)")
         page = page[:_i] + _m.group(0).replace("\r\n", "\n") + "\n" + page[_i:]
+    # 2026-12-29 공통 구간 보존(§25-6-265, 구조토목 생성기와 같은 코드) — MM-FONT · MM-FONT-PRINT(77.개발자료[글꼴통일]) · MM-INSTALL(74.개발자료[설치공통])도 각 inject.py 가 넣은 구간을 그대로 둔다
+    _f = [_re.search(r"<!-- %s:BEGIN v[\d.]+ -->.*?<!-- %s:END -->" % (k, k), _old, _re.S) for k in ("MM-FONT", "MM-FONT-PRINT")]
+    if all(_f):
+        _pl = _re.search(r'<link rel="stylesheet" href="https://cdn\.jsdelivr\.net/gh/orioncactus/pretendard@[^"]+"[^>]*>\n', page)
+        if not _pl: raise SystemExit("MM-FONT 보존: 생성 결과에 Pretendard 링크 없음 — 중단")
+        page = page[:_pl.start()] + "\n".join(x.group(0).replace("\r\n", "\n") for x in _f) + "\n" + page[_pl.end():]
+    # 2026-12-29 설치 안내 MM-INSTALL 보존(§25-6-265)
+    _n = _re.search(r"<!-- MM-INSTALL:BEGIN v[\d.]+ -->.*?<!-- MM-INSTALL:END -->", _old, _re.S)
+    if _n:
+        _i = page.find("</head>")
+        if _i < 0: raise SystemExit("MM-INSTALL 보존: 생성 결과에 </head> 없음 — 중단")
+        page = page[:_i] + _n.group(0).replace("\r\n", "\n") + "\n" + page[_i:]
     open(out, "w", encoding="utf-8", newline="\n").write(page)
     print("written", os.path.getsize(out), "bytes ·", len(TOOLS), "tools ·", len(LAWS), "laws")
